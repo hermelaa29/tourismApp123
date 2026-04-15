@@ -1,0 +1,159 @@
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { FaTimes } from "react-icons/fa";
+import "../styles/auth.css";
+
+function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const res = await fetch("http://localhost:5000/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        localStorage.setItem("token", data.token);
+        window.dispatchEvent(new Event("authChange"));
+
+        alert(data.message);
+        navigate("/");
+      } else {
+        alert(data.message);
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error connecting to server");
+    }
+  };
+
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        width: "100%",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        padding: "20px",
+        boxSizing: "border-box",
+
+        backgroundImage:
+          "url('https://absoluteethiopia.com/wp-content/uploads/2025/08/Ethiopia-Lalibela.-Monolithic-church-of-Saint-George-Bet-Giyorgis-in-Amharic-in-the-shape-of-a-cross-1-scaled.webp')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    >
+      {/* LOGIN CARD */}
+      <div
+        style={{
+          width: "380px",
+          padding: "32px",
+          borderRadius: "18px",
+          background: "rgba(255,255,255,0.15)",
+          backdropFilter: "blur(18px)",
+          WebkitBackdropFilter: "blur(18px)",
+          border: "1px solid rgba(255,255,255,0.25)",
+          boxShadow: "0 12px 50px rgba(0,0,0,0.35)",
+          color: "white",
+          position: "relative",
+
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center", // ✅ CENTER EVERYTHING
+          gap: "14px",
+        }}
+      >
+        {/* CLOSE BUTTON */}
+        <div className="close-icon" onClick={() => navigate("/")}>
+          <FaTimes />
+        </div>
+
+        <h2 style={{ textAlign: "center", marginBottom: "10px" }}>
+          Welcome Back
+        </h2>
+
+        {/* INPUTS WRAPPER (CENTER FIX) */}
+        <div
+          style={{
+            width: "100%",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: "12px",
+          }}
+        >
+          <input
+            type="email"
+            placeholder="Email Address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            style={inputStyle}
+          />
+
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            style={inputStyle}
+          />
+        </div>
+
+        {/* BUTTON (CENTER FIX) */}
+        <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+          <button onClick={handleSubmit} style={buttonStyle}>
+            Login
+          </button>
+        </div>
+
+        <p style={{ textAlign: "center", fontSize: "13px" }}>
+          Don't have an account?{" "}
+          <a href="/signup" style={{ color: "#F2C200", fontWeight: "bold" }}>
+            Signup here
+          </a>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* INPUT STYLE */
+const inputStyle = {
+  width: "90%", // ✅ centered look
+  padding: "12px 14px",
+  borderRadius: "10px",
+  border: "1px solid rgba(255,255,255,0.25)",
+  outline: "none",
+  background: "rgba(255,255,255,0.9)",
+  fontSize: "14px",
+  fontWeight: "500",
+  color: "#222",
+};
+
+/* BUTTON STYLE */
+const buttonStyle = {
+  width: "90%", // ✅ centered look
+  padding: "12px",
+  borderRadius: "10px",
+  border: "none",
+  cursor: "pointer",
+  fontWeight: "bold",
+  fontSize: "15px",
+  color: "white",
+  background: "linear-gradient(90deg,#078930,#F2C200,#D91113)",
+  transition: "0.3s",
+};
+
+export default Login;

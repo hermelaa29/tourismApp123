@@ -1,0 +1,18 @@
+tourism - app features
+
+:responsive navbar 1
+:profile page -  to see the booking histories and if the calendar past tell them its past already 1
+:admin page - to see the signup users and their profile, booked users and their profile, add some destinations on the destination page .5
+:dashboard display only if the user logged in . 1
+:after confirm booking redirect to profile for users- the profile page should have navbar to go back .5
+:navbar should be on destination, about, profiles as well 0
+:on destination page searching must be possible. 1
+:favicon 1
+:deployment
+:having a documentation - understanding the whole system and the code
+
+
+in the future, probably on other projects
+:online AI assistance 
+:0auth google authentication
+:using react native and make it an app
